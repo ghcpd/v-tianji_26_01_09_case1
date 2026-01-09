@@ -53,12 +53,6 @@ function TodoList({ todos, onToggle, onDelete, onUpdateText, onAdd }: TodoListPr
 
   const handleToggle = (id: number) => {
     onToggle(id)
-    setTimeout(() => {
-      const updatedTodos = todos.map(todo => 
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-      saveTodos(updatedTodos)
-    }, 0)
     setInputText('')
   }
 
