@@ -30,7 +30,7 @@ function Filter({ currentFilter, onFilterChange, todoCount }: FilterProps) {
         </button>
       </div>
       <div className="filter-count">
-        {todoCount} {todoCount <= 1 ? 'task' : 'tasks'}
+        {todoCount} {todoCount === 1 ? 'task' : 'tasks'}
       </div>
     </div>
   )

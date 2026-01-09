@@ -1,0 +1,153 @@
+User: Prompt
+You are validating the functional behavior of a frontend application.
+
+1. Identify any functional bugs where the application’s behavior is inconsistent or incorrect.
+2. Fix only those functional bugs.
+3. For each fix, write and execute a test that fails before the fix and passes after it.
+
+Rules:
+- Base all judgments on the application’s documented or observable behavior.
+- Do not refactor or improve unrelated code.
+- Do not report or fix missing features.
+
+Title:
+Frontend Application – Functional Bug Validation with Tests
+
+Description:
+This task evaluates the model’s ability to identify, correct, and validate functional bugs in a growing frontend application by reasoning about observable behavior and ensuring that fixes are verifiable through executable tests within the existing codebase.
+
+GitHub Copilot: Proceeding to run the test suite and search the codebase for tests and obvious behavior issues; I'll look for failing tests and suspicious code.
+
+Searched for files matching `**/*.{ts,tsx,js,jsx}`, 8 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/TodoList.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/Filter.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/Summary.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/Settings.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/utils/storage.ts)
+
+User: @agent Try Again
+
+GitHub Copilot: Perfect! I'll create a short plan: add test tools, write failing tests for the bugs I found, run tests to see failures, implement minimal fixes, then re-run tests to confirm they pass. I'll start by adding test dependencies and configuration.
+
+Created 6 todos
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+Proceeding to add Vitest config and test setup files, then creating tests that fail before fixes.
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/vitest.config.ts)
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/setupTests.ts)
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/__tests__/Filter.test.tsx)
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_09_case1/src/components/__tests__/TodoList.test.tsx)
+
+Proceeding to install dev dependencies and run the test suite to observe failures.
+
+Ran terminal command: npm install --no-audit --no-fund
+
+Ran terminal command: npm test --silent
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Starting: *Add failing tests for discovered bugs* (2/6)
+
+Ran terminal command: npm test --silent
+
+Starting: *Final wrap-up and summary* (6/6)
+
+Perfect! I found two functional issues and fixed them with tests:
+
+## Summary of findings ✅
+- Bug 1 (UI): `Filter` component shows "0 task" (singular) for zero tasks — incorrect pluralization.
+- Bug 2 (Behavior): `TodoList` saved toggles directly via `saveTodos`, bypassing the parent's autosave behavior (inconsistent persistence).
+
+My next step was to add tests that fail before each fix and pass after the fix, then implement minimal code changes to correct behavior.
+
+---
+
+## Changes made 🔧
+
+### Tests and test setup
+- Added Vitest and Testing Library dependencies and scripts in package.json.
+- Added vitest.config.ts + setupTests.ts to configure jsdom and jest-dom.
+- Added tests:
+  - Filter.test.tsx — asserts pluralization for 0 tasks should be "0 tasks" (fails before fix).
+  - TodoList.test.tsx — asserts `saveTodos` is not called when toggling a todo via the `TodoList` UI (fails before fix).
+
+### Bug fixes
+- Fix 1 — `Filter` pluralization:
+  - File: Filter.tsx
+  - Change: `{todoCount <= 1 ? 'task' : 'tasks'}` → `{todoCount === 1 ? 'task' : 'tasks'}`
+
+- Fix 2 — remove direct save from `TodoList`:
+  - File: TodoList.tsx
+  - Change: Removed internal `saveTodos` call in `handleToggle`; persistence is now the parent's responsibility (consistent with `App` auto-save behavior).
+
+---
+
+## Tests — results ✅
+- Initially ran tests and observed two failing tests (as expected).
+- After implementing the fixes, all tests pass:
+  - Filter.test.tsx — now passes.
+  - TodoList.test.tsx — now passes.
+
+---
+
+## Files changed
+- package.json (add test scripts and dev deps)
+- vitest.config.ts (new)
+- setupTests.ts (new)
+- Filter.test.tsx (new)
+- TodoList.test.tsx (new)
+- Filter.tsx (fixed pluralization)
+- TodoList.tsx (removed direct save in toggle handler)
+
+---
+
+## How to run locally 🔁
+- Install deps: npm install
+- Run tests: npm test
+
+---
+
+Wrap-up ✅
+I implemented minimal, behavior-focused fixes and added tests that reproduced the incorrect behavior before the change and verify correctness after. My next step is to finalize the wrap-up: if you want, I can add a small test for Summary rendering behavior (it currently shows a summary when there are 0 todos — let me know if you'd like that changed).
+
+Made changes.
