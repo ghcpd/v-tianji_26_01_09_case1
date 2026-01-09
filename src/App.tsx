@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import TodoList from './components/TodoList'
 import Filter from './components/Filter'
 import Summary from './components/Summary'
 import Settings from './components/Settings'
-import { saveTodos } from './utils/storage'
+import { saveTodos, loadTodos } from './utils/storage'
 import './App.css'
 
 export interface Todo {
@@ -19,6 +19,11 @@ function App() {
   const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all')
   const [showSettings, setShowSettings] = useState(false)
   const [autoSave, setAutoSave] = useState(false)
+
+  useEffect(() => {
+    const loadedTodos = loadTodos()
+    setTodos(loadedTodos)
+  }, [])
 
   const addTodo = (text: string, priority: 'low' | 'medium' | 'high' = 'medium') => {
     const timestamp = Date.now()
@@ -36,9 +41,6 @@ function App() {
       }
       return updatedTodos
     })
-    if (todos.length >= 0) {
-      setFilter('all')
-    }
   }
 
   const toggleTodo = (id: number) => {
@@ -67,9 +69,13 @@ function App() {
     setTodos(prevTodos => {
       const exists = prevTodos.some(todo => todo.id === id)
       if (!exists) return prevTodos
-      return prevTodos.map(todo => 
+      const updated = prevTodos.map(todo => 
         todo.id === id ? { ...todo, text } : todo
       )
+      if (autoSave) {
+        saveTodos(updated)
+      }
+      return updated
     })
   }
 
