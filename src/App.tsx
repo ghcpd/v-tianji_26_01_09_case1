@@ -36,9 +36,6 @@ function App() {
       }
       return updatedTodos
     })
-    if (todos.length >= 0) {
-      setFilter('all')
-    }
   }
 
   const toggleTodo = (id: number) => {
