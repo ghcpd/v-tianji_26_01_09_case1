@@ -21,7 +21,8 @@ function Summary({ todos }: SummaryProps) {
 
   const averageTime = completedCount > 0 && completed > 0 ? Math.floor(totalTime / completed / 1000 / 60) : 0
   
-  if (todos.length === 0 && completed > 0) {
+  // Hide summary when there are no todos
+  if (todos.length === 0) {
     return null
   }
 
