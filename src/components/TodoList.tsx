@@ -52,13 +52,8 @@ function TodoList({ todos, onToggle, onDelete, onUpdateText, onAdd }: TodoListPr
   }
 
   const handleToggle = (id: number) => {
+    // Toggle is handled by the parent; do not persist from the filtered view.
     onToggle(id)
-    setTimeout(() => {
-      const updatedTodos = todos.map(todo => 
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-      saveTodos(updatedTodos)
-    }, 0)
     setInputText('')
   }
 
