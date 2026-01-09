@@ -67,9 +67,13 @@ function App() {
     setTodos(prevTodos => {
       const exists = prevTodos.some(todo => todo.id === id)
       if (!exists) return prevTodos
-      return prevTodos.map(todo => 
+      const updated = prevTodos.map(todo => 
         todo.id === id ? { ...todo, text } : todo
       )
+      if (autoSave) {
+        saveTodos(updated)
+      }
+      return updated
     })
   }
 

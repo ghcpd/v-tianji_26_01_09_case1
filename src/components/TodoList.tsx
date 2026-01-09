@@ -52,13 +52,8 @@ function TodoList({ todos, onToggle, onDelete, onUpdateText, onAdd }: TodoListPr
   }
 
   const handleToggle = (id: number) => {
+    // delegate state change and any saving to parent (App)
     onToggle(id)
-    setTimeout(() => {
-      const updatedTodos = todos.map(todo => 
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-      saveTodos(updatedTodos)
-    }, 0)
     setInputText('')
   }
 
