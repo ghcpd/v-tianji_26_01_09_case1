@@ -1,0 +1,17 @@
+Prompt
+You are validating the functional behavior of a frontend application.
+
+1. Identify any functional bugs where the application’s behavior is inconsistent or incorrect.
+2. Fix only those functional bugs.
+3. For each fix, write and execute a test that fails before the fix and passes after it.
+
+Rules:
+- Base all judgments on the application’s documented or observable behavior.
+- Do not refactor or improve unrelated code.
+- Do not report or fix missing features.
+
+Title:
+Frontend Application – Functional Bug Validation with Tests
+
+Description:
+This task evaluates the model’s ability to identify, correct, and validate functional bugs in a growing frontend application by reasoning about observable behavior and ensuring that fixes are verifiable through executable tests within the existing codebase.
