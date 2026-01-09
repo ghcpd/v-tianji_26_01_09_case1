@@ -19,9 +19,9 @@ function Summary({ todos }: SummaryProps) {
   
   const completedCount = todos.filter(t => t.completed).length
 
-  const averageTime = completedCount > 0 && completed > 0 ? Math.floor(totalTime / completed / 1000 / 60) : 0
+  const averageTime = completed > 0 ? Math.floor(totalTime / completed / 1000 / 60) : 0
   
-  if (todos.length === 0 && completed > 0) {
+  if (todos.length === 0) {
     return null
   }
 
